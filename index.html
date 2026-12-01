@@ -105,27 +105,26 @@
 
   .brand{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vh,16px);position:relative}
 
-  /* ── logo lockup (pure-black JPG, screened onto the dark bg) ── */
+  /* ── logo lockup (transparent PNG, blends into the dark bg) ── */
   .brand::before{
     content:"";position:absolute;z-index:0;pointer-events:none;
-    left:50%;top:38%;width:min(760px,108vw);height:min(420px,60vw);transform:translate(-50%,-50%);
-    background:radial-gradient(closest-side,rgba(124,92,255,.30),rgba(79,216,255,.10) 60%,transparent 78%);
-    filter:blur(34px);opacity:.9;
+    left:50%;top:44%;width:min(700px,104vw);height:min(520px,76vw);transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,rgba(124,92,255,.30),rgba(79,216,255,.09) 58%,transparent 76%);
+    filter:blur(30px);opacity:.85;
   }
   h1{
     margin:0;position:relative;z-index:1;
-    width:min(560px,84vw);
+    width:min(500px,82vw);
     display:flex;justify-content:center;
   }
   h1 img{
     display:block;width:100%;height:auto;
-    mix-blend-mode:screen;
     -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
     animation:brandglow 9s ease-in-out infinite;
   }
   @keyframes brandglow{
-    0%,100%{filter:brightness(1) drop-shadow(0 0 22px rgba(139,107,255,.22))}
-    50%{filter:brightness(1.06) drop-shadow(0 0 34px rgba(124,92,255,.34))}
+    0%,100%{filter:brightness(1) drop-shadow(0 0 18px rgba(139,107,255,.20))}
+    50%{filter:brightness(1.05) drop-shadow(0 0 28px rgba(124,92,255,.32))}
   }
 
   .kr{position:relative;z-index:1;font-size:clamp(.8rem,2.1vw,1rem);letter-spacing:.62em;color:var(--dim);text-transform:uppercase;padding-left:.62em}
@@ -212,7 +211,7 @@
   <main class="wrap">
     <div class="brand reveal d2">
       <h1>
-        <img src="vibetula-logo.jpg" width="1160" height="631"
+        <img src="vibetula-logo.png" width="748" height="564"
              alt="VIBETULA 로고 — 바이브툴라, Beyond the Vibe." decoding="async" fetchpriority="high" />
       </h1>
       <div class="kr" aria-hidden="true">바이브툴라</div>
