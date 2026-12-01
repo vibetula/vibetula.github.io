@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>VIBETULA | 바이브툴라 — Beyond the Vibe.</title>
+<meta name="description" content="VIBETULA · Technology · Creativity · Innovation. 기술과 감성의 조화. 소프트웨어, AI, 게임 그리고 새로운 가능성." />
+<meta name="theme-color" content="#07070b" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="VIBETULA | 바이브툴라" />
+<meta property="og:description" content="Beyond the Vibe. — Technology · Creativity · Innovation" />
+<meta property="og:url" content="https://vibetula.github.io" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="VIBETULA | 바이브툴라" />
+<meta name="twitter:description" content="Beyond the Vibe." />
+<link rel="canonical" href="https://vibetula.github.io" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a10'/%3E%3Cpath d='M17 20l15 26 15-26' fill='none' stroke='%237c5cff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#07070b;
+    --ink:#f4f2ff;
+    --muted:#a6a3bd;
+    --dim:#6f6b8a;
+    --line:rgba(255,255,255,.09);
+    --violet:#8b6bff;
+    --cyan:#4fd8ff;
+    --pink:#ff6bd6;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    display:flex;
+    flex-direction:column;
+    min-height:100svh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ── ambient background ─────────────────────────────── */
+  .aurora{position:fixed;inset:-20vmax;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55}
+  .aurora span{
+    position:absolute;display:block;border-radius:50%;
+    mix-blend-mode:screen;
+    animation:drift 26s ease-in-out infinite alternate;
+  }
+  .aurora .a{width:52vmax;height:52vmax;left:-8vmax;top:-6vmax;background:radial-gradient(circle at 50% 50%,rgba(124,92,255,.55),transparent 62%)}
+  .aurora .b{width:46vmax;height:46vmax;right:-10vmax;top:8vmax;background:radial-gradient(circle at 50% 50%,rgba(79,216,255,.32),transparent 62%);animation-duration:32s;animation-delay:-6s}
+  .aurora .c{width:40vmax;height:40vmax;left:24vmax;bottom:-14vmax;background:radial-gradient(circle at 50% 50%,rgba(255,107,214,.28),transparent 62%);animation-duration:38s;animation-delay:-14s}
+  @keyframes drift{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(4vmax,-3vmax,0) scale(1.08)}
+    100%{transform:translate3d(-3vmax,4vmax,0) scale(.96)}
+  }
+  .grain{
+    position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),
+                     linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:88px 88px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 42%,#000 20%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 42%,#000 20%,transparent 78%);
+  }
+
+  /* ── layout ─────────────────────────────────────────── */
+  .wrap{
+    position:relative;z-index:2;
+    flex:1;
+    width:min(920px,92vw);
+    margin:0 auto;
+    padding:clamp(28px,6vh,72px) 0 clamp(24px,5vh,56px);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;gap:clamp(18px,3.4vh,34px);
+  }
+
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:center;padding:clamp(14px,2.4vh,24px) 20px}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:7px 15px 7px 12px;border-radius:999px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.035);
+    backdrop-filter:blur(10px);
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(79,216,255,.6);animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,216,255,.55)}70%{box-shadow:0 0 0 10px rgba(79,216,255,0)}100%{box-shadow:0 0 0 0 rgba(79,216,255,0)}}
+
+  .brand{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vh,16px)}
+  h1{
+    margin:0;
+    font-size:clamp(2.9rem,10.4vw,6.6rem);
+    line-height:.94;
+    font-weight:800;
+    letter-spacing:.16em;
+    padding-left:.16em;
+    background:linear-gradient(96deg,#ffffff 8%,#d9d2ff 34%,#9d88ff 56%,#7fe6ff 78%,#ffffff 96%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:sheen 14s ease-in-out infinite;
+  }
+  @keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .kr{font-size:clamp(.8rem,2.1vw,1rem);letter-spacing:.62em;color:var(--dim);text-transform:uppercase;padding-left:.62em}
+
+  .slogan{
+    margin:0;font-size:clamp(1.15rem,3.6vw,1.7rem);font-weight:300;letter-spacing:.02em;color:#e7e3ff;
+    font-style:italic;
+  }
+  .slogan em{font-style:italic;background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  .rule{width:min(420px,74vw);height:1px;background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);position:relative}
+  .rule::after{content:"";position:absolute;left:50%;top:-2px;width:5px;height:5px;border-radius:50%;transform:translateX(-50%);background:var(--violet);box-shadow:0 0 12px 2px rgba(139,107,255,.8)}
+
+  .meta{display:flex;flex-direction:column;gap:10px;align-items:center}
+  .meta .tags{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;
+    font-size:clamp(.7rem,1.9vw,.8rem);letter-spacing:.3em;text-transform:uppercase;color:#cfc9ef;
+  }
+  .meta .tags span{position:relative;padding:0 2px}
+  .meta .tags span+span::before{content:"";position:absolute;left:-8px;top:50%;width:3px;height:3px;border-radius:50%;background:var(--dim);transform:translateY(-50%)}
+  .desc{margin:0;max-width:34em;color:var(--muted);font-size:clamp(.86rem,2.4vw,.98rem);line-height:1.85;letter-spacing:.01em;word-break:keep-all}
+
+  /* ── social ─────────────────────────────────────────── */
+  .socials{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.6vw,16px);margin-top:2px;flex-wrap:wrap}
+  .socials a{
+    --sz:clamp(42px,10vw,48px);
+    width:var(--sz);height:var(--sz);border-radius:14px;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.028);
+    color:#c9c5e2;
+    transition:transform .28s cubic-bezier(.2,.7,.2,1),color .28s,border-color .28s,background .28s,box-shadow .28s;
+    position:relative;
+  }
+  .socials a svg{width:19px;height:19px;fill:currentColor}
+  .socials a:hover,.socials a:focus-visible{
+    transform:translateY(-4px);
+    color:#fff;border-color:rgba(139,107,255,.55);
+    background:rgba(139,107,255,.13);
+    box-shadow:0 12px 30px -12px rgba(139,107,255,.85);
+    outline:none;
+  }
+  .socials a::after{
+    content:attr(aria-label);position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(-3px);
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap;
+    opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;
+  }
+  .socials a:hover::after,.socials a:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ── footer ─────────────────────────────────────────── */
+  footer{
+    position:relative;z-index:2;
+    display:flex;justify-content:space-between;align-items:center;
+    width:min(920px,92vw);margin:0 auto;
+    padding:18px 0 clamp(20px,3.4vh,30px);
+    border-top:1px solid var(--line);
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5d5979;
+    gap:12px;flex-wrap:wrap;
+  }
+  footer .right{display:flex;gap:14px;align-items:center}
+  footer a{color:inherit;text-decoration:none;transition:color .25s}
+  footer a:hover{color:#a49dd0}
+
+  /* ── reveal ─────────────────────────────────────────── */
+  .reveal{opacity:0;transform:translateY(16px);animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.10s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}
+  .d4{animation-delay:.46s}.d5{animation-delay:.58s}.d6{animation-delay:.70s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media (max-width:520px){
+    .aurora{filter:blur(52px);opacity:.5}
+    .socials a::after{display:none}
+    footer{justify-content:center;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="pill reveal d1"><span class="dot" aria-hidden="true"></span>Coming Soon</div>
+  </div>
+
+  <main class="wrap">
+    <div class="brand reveal d2">
+      <h1>VIBETULA</h1>
+      <div class="kr">바이브툴라</div>
+    </div>
+
+    <p class="slogan reveal d3">Beyond the <em>Vibe.</em></p>
+
+    <div class="rule reveal d4" aria-hidden="true"></div>
+
+    <div class="meta reveal d5">
+      <div class="tags">
+        <span>Technology</span><span>Creativity</span><span>Innovation</span>
+      </div>
+      <p class="desc">기술과 감성의 조화.<br />소프트웨어, AI, 게임 그리고 새로운 가능성.</p>
+    </div>
+
+    <nav class="socials reveal d6" aria-label="VIBETULA 공식 채널">
+      <a href="https://github.com/vibetula" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener me">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/vibetula/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener me">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0 1.98c-3.14 0-3.51.01-4.75.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.24-.07 1.61-.07 4.75s.01 3.51.07 4.75c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.24.06 1.61.07 4.75.07s3.51-.01 4.75-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.24.07-1.61.07-4.75s-.01-3.51-.07-4.75c-.04-.9-.19-1.39-.32-1.71a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.24-.06-1.61-.07-4.75-.07Zm0 3.37a5.49 5.49 0 1 1 0 10.98 5.49 5.49 0 0 1 0-10.98Zm0 1.98a3.51 3.51 0 1 0 0 7.02 3.51 3.51 0 0 0 0-7.02Zm5.71-2.2a1.28 1.28 0 1 1-2.56 0 1.28 1.28 0 0 1 2.56 0Z"/></svg>
+      </a>
+      <a href="https://x.com/vibetula" aria-label="X" title="X" target="_blank" rel="noopener me">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26L22.5 21.75h-6.64l-5.2-6.8-5.96 6.8H1.38l7.49-8.56L1.5 2.25h6.81l4.71 6.23 5.22-6.23Zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64Z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@vibetula" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener me">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M23.5 6.9a3.02 3.02 0 0 0-2.12-2.14C19.5 4.25 12 4.25 12 4.25s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.9C0 8.79 0 12 0 12s0 3.21.5 5.1a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.21 24 12 24 12s0-3.21-.5-5.1ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
+      </a>
+      <a href="mailto:vibetula@gmail.com" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M2.4 5.2A2.4 2.4 0 0 1 4.8 3h14.4a2.4 2.4 0 0 1 2.4 2.2l-9.6 6.1L2.4 5.2Zm-.4 2.3 9.6 6.1a1 1 0 0 0 1.08 0L22 7.5v10.3A2.4 2.4 0 0 1 19.2 20H4.8A2.4 2.4 0 0 1 2.4 17.6V7.5h-.4Z"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 VIBETULA</span>
+    <span class="right"><span>Seoul, KR</span><a href="mailto:vibetula@gmail.com">vibetula@gmail.com</a></span>
+  </footer>
+</body>
+</html>
