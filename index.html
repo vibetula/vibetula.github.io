@@ -10,9 +10,19 @@
 <meta property="og:title" content="VIBETULA | 바이브툴라" />
 <meta property="og:description" content="Beyond the Vibe. — Technology · Creativity · Innovation" />
 <meta property="og:url" content="https://vibetula.github.io" />
+<meta property="og:image" content="https://vibetula.github.io/og-image.jpg" />
+<meta property="og:image:secure_url" content="https://vibetula.github.io/og-image.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="VIBETULA 공식 로고 — Beyond the Vibe." />
+<meta property="og:site_name" content="VIBETULA" />
+<meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="VIBETULA | 바이브툴라" />
 <meta name="twitter:description" content="Beyond the Vibe." />
+<meta name="twitter:image" content="https://vibetula.github.io/og-image.jpg" />
+<meta name="twitter:image:alt" content="VIBETULA 공식 로고 — Beyond the Vibe." />
 <link rel="canonical" href="https://vibetula.github.io" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a10'/%3E%3Cpath d='M17 20l15 26 15-26' fill='none' stroke='%237c5cff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <style>
@@ -93,28 +103,32 @@
   .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(79,216,255,.6);animation:pulse 2.4s ease-out infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,216,255,.55)}70%{box-shadow:0 0 0 10px rgba(79,216,255,0)}100%{box-shadow:0 0 0 0 rgba(79,216,255,0)}}
 
-  .brand{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vh,16px)}
-  h1{
-    margin:0;
-    font-size:clamp(2.9rem,10.4vw,6.6rem);
-    line-height:.94;
-    font-weight:800;
-    letter-spacing:.16em;
-    padding-left:.16em;
-    background:linear-gradient(96deg,#ffffff 8%,#d9d2ff 34%,#9d88ff 56%,#7fe6ff 78%,#ffffff 96%);
-    background-size:220% 100%;
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-    animation:sheen 14s ease-in-out infinite;
-  }
-  @keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .kr{font-size:clamp(.8rem,2.1vw,1rem);letter-spacing:.62em;color:var(--dim);text-transform:uppercase;padding-left:.62em}
+  .brand{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vh,16px);position:relative}
 
-  .slogan{
-    margin:0;font-size:clamp(1.15rem,3.6vw,1.7rem);font-weight:300;letter-spacing:.02em;color:#e7e3ff;
-    font-style:italic;
+  /* ── logo lockup (pure-black JPG, screened onto the dark bg) ── */
+  .brand::before{
+    content:"";position:absolute;z-index:0;pointer-events:none;
+    left:50%;top:38%;width:min(760px,108vw);height:min(420px,60vw);transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,rgba(124,92,255,.30),rgba(79,216,255,.10) 60%,transparent 78%);
+    filter:blur(34px);opacity:.9;
   }
-  .slogan em{font-style:italic;background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  h1{
+    margin:0;position:relative;z-index:1;
+    width:min(560px,84vw);
+    display:flex;justify-content:center;
+  }
+  h1 img{
+    display:block;width:100%;height:auto;
+    mix-blend-mode:screen;
+    -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
+    animation:brandglow 9s ease-in-out infinite;
+  }
+  @keyframes brandglow{
+    0%,100%{filter:brightness(1) drop-shadow(0 0 22px rgba(139,107,255,.22))}
+    50%{filter:brightness(1.06) drop-shadow(0 0 34px rgba(124,92,255,.34))}
+  }
+
+  .kr{position:relative;z-index:1;font-size:clamp(.8rem,2.1vw,1rem);letter-spacing:.62em;color:var(--dim);text-transform:uppercase;padding-left:.62em}
 
   .rule{width:min(420px,74vw);height:1px;background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);position:relative}
   .rule::after{content:"";position:absolute;left:50%;top:-2px;width:5px;height:5px;border-radius:50%;transform:translateX(-50%);background:var(--violet);box-shadow:0 0 12px 2px rgba(139,107,255,.8)}
@@ -197,11 +211,12 @@
 
   <main class="wrap">
     <div class="brand reveal d2">
-      <h1>VIBETULA</h1>
-      <div class="kr">바이브툴라</div>
+      <h1>
+        <img src="vibetula-logo.jpg" width="1160" height="631"
+             alt="VIBETULA 로고 — 바이브툴라, Beyond the Vibe." decoding="async" fetchpriority="high" />
+      </h1>
+      <div class="kr" aria-hidden="true">바이브툴라</div>
     </div>
-
-    <p class="slogan reveal d3">Beyond the <em>Vibe.</em></p>
 
     <div class="rule reveal d4" aria-hidden="true"></div>
 
